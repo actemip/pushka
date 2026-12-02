@@ -1,8 +1,8 @@
-using UnityEngine;
+using UnityEngine; // Подключает пространство имён для использования классов Unity или .NET.
 
-namespace CannonTargets
-{
-    public class TargetWall : MonoBehaviour
-    {
-    }
-}
+namespace CannonTargets // Объединяет связанные классы проекта в пространство имён.
+{ // Начинает блок класса, метода или условия.
+    public class TargetWall : MonoBehaviour // Объявляет компонент игры, который можно добавить к объекту сцены.
+    { // Начинает блок класса, метода или условия.
+    } // Завершает текущий блок кода.
+} // Завершает текущий блок кода.

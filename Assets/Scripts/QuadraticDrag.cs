@@ -1,53 +1,53 @@
-using UnityEngine;
+using UnityEngine; // Подключает пространство имён для использования классов Unity или .NET.
 
-namespace CannonTargets
-{
-    [RequireComponent(typeof(Rigidbody), typeof(SphereCollider))]
-    public class QuadraticDrag : MonoBehaviour
-    {
-        public float Mass { get; private set; }
-        public float Radius { get; private set; }
-        public static Vector3 Wind = new Vector3(0.25f, 0f, 0f);
-        private Rigidbody body;
-        private bool counted;
+namespace CannonTargets // Объединяет связанные классы проекта в пространство имён.
+{ // Начинает блок класса, метода или условия.
+    [RequireComponent(typeof(Rigidbody), typeof(SphereCollider))] // Гарантирует наличие нужных физических компонентов на объекте.
+    public class QuadraticDrag : MonoBehaviour // Объявляет компонент игры, который можно добавить к объекту сцены.
+    { // Начинает блок класса, метода или условия.
+        public float Mass { get; private set; } // Объявляет доступное поле, свойство или метод этого компонента.
+        public float Radius { get; private set; } // Объявляет доступное поле, свойство или метод этого компонента.
+        public static Vector3 Wind = new Vector3(0.25f, 0f, 0f); // Объявляет доступное поле, свойство или метод этого компонента.
+        private Rigidbody body; // Объявляет внутреннее поле или метод, используемый этим компонентом.
+        private bool counted; // Объявляет внутреннее поле или метод, используемый этим компонентом.
 
-        public void SetPhysicalParams(float mass, float radius)
-        {
-            Mass = mass;
-            Radius = radius;
-            body = GetComponent<Rigidbody>();
-            body.mass = mass;
-            body.useGravity = false;
-            body.linearDamping = 0f;
-            body.angularDamping = 0.05f;
-            var sphere = GetComponent<SphereCollider>();
-            sphere.radius = radius;
-            transform.localScale = Vector3.one;
-        }
+        public void SetPhysicalParams(float mass, float radius) // Объявляет доступное поле, свойство или метод этого компонента.
+        { // Начинает блок класса, метода или условия.
+            Mass = mass; // Эта строка выполняет часть логики скрипта.
+            Radius = radius; // Эта строка выполняет часть логики скрипта.
+            body = GetComponent<Rigidbody>(); // Находит нужный компонент или объект сцены.
+            body.mass = mass; // Эта строка выполняет часть логики скрипта.
+            body.useGravity = false; // Эта строка выполняет часть логики скрипта.
+            body.linearDamping = 0f; // Эта строка выполняет часть логики скрипта.
+            body.angularDamping = 0.05f; // Эта строка выполняет часть логики скрипта.
+            var sphere = GetComponent<SphereCollider>(); // Находит нужный компонент или объект сцены.
+            sphere.radius = radius; // Эта строка выполняет часть логики скрипта.
+            transform.localScale = Vector3.one; // Эта строка выполняет часть логики скрипта.
+        } // Завершает текущий блок кода.
 
-        public void Launch(Vector3 velocity)
-        {
-            if (!body) body = GetComponent<Rigidbody>();
-            body.linearVelocity = velocity;
-        }
+        public void Launch(Vector3 velocity) // Объявляет доступное поле, свойство или метод этого компонента.
+        { // Начинает блок класса, метода или условия.
+            if (!body) body = GetComponent<Rigidbody>(); // Выполняет следующий блок только при выполнении указанного условия.
+            body.linearVelocity = velocity; // Читает или задаёт скорость движущегося тела.
+        } // Завершает текущий блок кода.
 
-        private void FixedUpdate()
-        {
-            if (body && Mass > 0f)
-                body.AddForce(Ballistics.Acceleration(body.linearVelocity, Mass, Radius, Wind) * Mass, ForceMode.Force);
-            if (transform.position.y < -5f) Destroy(gameObject);
-        }
+        private void FixedUpdate() // Объявляет внутреннее поле или метод, используемый этим компонентом.
+        { // Начинает блок класса, метода или условия.
+            if (body && Mass > 0f) // Выполняет следующий блок только при выполнении указанного условия.
+                body.AddForce(Ballistics.Acceleration(body.linearVelocity, Mass, Radius, Wind) * Mass, ForceMode.Force); // Читает или задаёт скорость движущегося тела.
+            if (transform.position.y < -5f) Destroy(gameObject); // Выполняет следующий блок только при выполнении указанного условия.
+        } // Завершает текущий блок кода.
 
-        private void OnCollisionEnter(Collision collision)
-        {
-            TargetBehaviour target = collision.collider.GetComponentInParent<TargetBehaviour>();
-            if (target && !counted && target.TryHit())
-            {
-                counted = true;
-                GameStats.RegisterHit();
-                Destroy(gameObject);
-                Destroy(target.gameObject);
-            }
-        }
-    }
-}
+        private void OnCollisionEnter(Collision collision) // Объявляет внутреннее поле или метод, используемый этим компонентом.
+        { // Начинает блок класса, метода или условия.
+            TargetBehaviour target = collision.collider.GetComponentInParent<TargetBehaviour>(); // Находит нужный компонент или объект сцены.
+            if (target && !counted && target.TryHit()) // Выполняет следующий блок только при выполнении указанного условия.
+            { // Начинает блок класса, метода или условия.
+                counted = true; // Эта строка выполняет часть логики скрипта.
+                GameStats.RegisterHit(); // Обновляет счётчик выстрелов или попаданий.
+                Destroy(gameObject); // Удаляет объект из сцены.
+                Destroy(target.gameObject); // Удаляет объект из сцены.
+            } // Завершает текущий блок кода.
+        } // Завершает текущий блок кода.
+    } // Завершает текущий блок кода.
+} // Завершает текущий блок кода.

@@ -1,30 +1,30 @@
-using UnityEngine;
+using UnityEngine; // Подключает пространство имён для использования классов Unity или .NET.
 
-namespace CannonTargets
-{
-    public static class GameStats
-    {
-        public static int Shots { get; private set; }
-        public static int Hits { get; private set; }
-        public static void RegisterShot() { Shots++; }
-        public static void RegisterHit() { Hits++; }
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void Reset() { Shots = Hits = 0; }
-    }
+namespace CannonTargets // Объединяет связанные классы проекта в пространство имён.
+{ // Начинает блок класса, метода или условия.
+    public static class GameStats // Объявляет общий класс вспомогательной логики без экземпляра компонента.
+    { // Начинает блок класса, метода или условия.
+        public static int Shots { get; private set; } // Объявляет доступное поле, свойство или метод этого компонента.
+        public static int Hits { get; private set; } // Объявляет доступное поле, свойство или метод этого компонента.
+        public static void RegisterShot() { Shots++; } // Объявляет доступное поле, свойство или метод этого компонента.
+        public static void RegisterHit() { Hits++; } // Объявляет доступное поле, свойство или метод этого компонента.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] // Просит Unity вызвать следующий метод при запуске игры.
+        private static void Reset() { Shots = Hits = 0; } // Объявляет внутреннее поле или метод, используемый этим компонентом.
+    } // Завершает текущий блок кода.
 
-    public class Hud : MonoBehaviour
-    {
-        private CannonController cannon;
-        private GUIStyle style;
-        private void Start() { cannon = FindObjectOfType<CannonController>(); }
-        private void OnGUI()
-        {
-            if (style == null) style = new GUIStyle(GUI.skin.label) { fontSize = 20, normal = { textColor = Color.white } };
-            GUI.Box(new Rect(14, 14, 460, 190), "");
-            string next = cannon ? $"Следующее ядро: {cannon.NextMass:F2} кг · r {cannon.NextRadius:F3} м" : "";
-            GUI.Label(new Rect(28, 22, 420, 34), next, style);
-            GUI.Label(new Rect(28, 57, 440, 34), $"Выстрелы: {GameStats.Shots}    Шары сбиты: {GameStats.Hits}", style);
-            GUI.Label(new Rect(28, 98, 440, 82), "WASD — движение   Q/E — поворот\n↑/↓ — поднять/опустить ствол   Space — выстрел", style);
-        }
-    }
-}
+    public class Hud : MonoBehaviour // Объявляет компонент игры, который можно добавить к объекту сцены.
+    { // Начинает блок класса, метода или условия.
+        private CannonController cannon; // Объявляет внутреннее поле или метод, используемый этим компонентом.
+        private GUIStyle style; // Объявляет внутреннее поле или метод, используемый этим компонентом.
+        private void Start() { cannon = FindObjectOfType<CannonController>(); } // Объявляет внутреннее поле или метод, используемый этим компонентом.
+        private void OnGUI() // Объявляет внутреннее поле или метод, используемый этим компонентом.
+        { // Начинает блок класса, метода или условия.
+            if (style == null) style = new GUIStyle(GUI.skin.label) { fontSize = 20, normal = { textColor = Color.white } }; // Выполняет следующий блок только при выполнении указанного условия.
+            GUI.Box(new Rect(14, 14, 460, 190), ""); // Эта строка выполняет часть логики скрипта.
+            string next = cannon ? $"Следующее ядро: {cannon.NextMass:F2} кг · r {cannon.NextRadius:F3} м" : ""; // Объявляет и инициализирует переменную для текущего расчёта.
+            GUI.Label(new Rect(28, 22, 420, 34), next, style); // Эта строка выполняет часть логики скрипта.
+            GUI.Label(new Rect(28, 57, 440, 34), $"Выстрелы: {GameStats.Shots}    Шары сбиты: {GameStats.Hits}", style); // Обновляет счётчик выстрелов или попаданий.
+            GUI.Label(new Rect(28, 98, 440, 82), "WASD — движение   Q/E — поворот\n↑/↓ — поднять/опустить ствол   Space — выстрел", style); // Эта строка выполняет часть логики скрипта.
+        } // Завершает текущий блок кода.
+    } // Завершает текущий блок кода.
+} // Завершает текущий блок кода.

@@ -16,3 +16,4 @@ algoritmicheskie osnovi razrabotki
 
 ## Запуск и сборка
 Откройте проект в Unity 6 (`6000.0.41f1`) и запустите сцену `Assets/Scenes/Main.unity` кнопкой **Play**. Сцена уже добавлена в Build Settings. Для сборки используйте **File → Build Profiles**.
+
