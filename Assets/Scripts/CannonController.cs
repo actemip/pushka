@@ -55,7 +55,9 @@ namespace CannonTargets // Объединяет связанные классы 
         { // Начинает блок класса, метода или условия.
             float x = (Keyboard.current != null && Keyboard.current.dKey.isPressed ? 1f : 0f) - (Keyboard.current != null && Keyboard.current.aKey.isPressed ? 1f : 0f); // Объявляет и инициализирует переменную для текущего расчёта.
             float z = (Keyboard.current != null && Keyboard.current.wKey.isPressed ? 1f : 0f) - (Keyboard.current != null && Keyboard.current.sKey.isPressed ? 1f : 0f); // Объявляет и инициализирует переменную для текущего расчёта.
-            transform.position += new Vector3(x, 0f, z).normalized * MoveSpeed * Time.deltaTime; // Читает или изменяет положение объекта в сцене.
+            Vector3 localMove = transform.right * x + transform.forward * z; // Формирует направление движения относительно поворота самой пушки.
+            localMove.y = 0f; // Убирает вертикальную составляющую, чтобы пушка двигалась только по земле.
+            transform.position += localMove.normalized * MoveSpeed * Time.deltaTime; // Перемещает пушку в выбранном локальном направлении с учётом времени кадра.
             float yaw = (Keyboard.current != null && Keyboard.current.eKey.isPressed ? 1f : 0f) - (Keyboard.current != null && Keyboard.current.qKey.isPressed ? 1f : 0f); // Объявляет и инициализирует переменную для текущего расчёта.
             transform.Rotate(Vector3.up, yaw * TurnSpeed * Time.deltaTime, Space.World); // Настраивает поворот или связь объекта с пушкой.
             float pitch = (Keyboard.current != null && Keyboard.current.upArrowKey.isPressed ? 1f : 0f) // Объявляет и инициализирует переменную для текущего расчёта.
@@ -95,5 +97,6 @@ namespace CannonTargets // Объединяет связанные классы 
         } // Завершает текущий блок кода.
     } // Завершает текущий блок кода.
 } // Завершает текущий блок кода.
+
 
 
